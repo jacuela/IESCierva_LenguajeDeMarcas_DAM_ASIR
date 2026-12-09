@@ -1,0 +1,22 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    background-color: whitesmoke;
+    margin: 0px;
+}
+
+header{
+    background-color: black;
+    color: white;
+    padding: 10px;
+}
+
+#mensaje {
+  background-color: blue;
+  color: white;   
+}
+.error {
+    background: #fde8e8;
+    color: #c62828;
+
+}
