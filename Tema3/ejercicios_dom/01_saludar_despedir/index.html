@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio01</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Ejercicio01 - Saludar y Despedir</h1>
+    </header>
+    <main>
+        <p>
+            <label for="nombre" >¿Cómo te llamas?</label>
+            <input type="text" id="nombre" name="nombre">
+        </p>
+
+        <div>
+            <button onclick="saludar()" id="botonSaludar">Saludar</button> <!-- este id no se usa -->
+            
+            <button id="botonDespedir">Despedir</button>
+            <button id="botonNegrita">Negrita</button> 
+        </div>
+
+        <p id="saludo"></p>
+     
+    </main>
+   </body>
+</html>
