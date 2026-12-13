@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio01</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Ejercicio02 - Conversor Celsius/Farenheit. Edad</h1>
+    </header>
+    <main>
+        <h3>Conversor de grados</h3>
+        <p>
+            <label for="celsius">Grados Celsius</label>
+            <input type="text" id="celsius" name="celsius" placeholder="ºC"
+            oninput="nuevoValorCelsius()">
+        </p>
+        <p>
+            <label for="farenheit">Grados Farenheit</label>
+            <input type="text" id="farenheit" name="farenheit" placeholder="ºF">
+        </p>
+        <hr>
+        <h3>Cálculo de edad</h3>
+        <p>
+            <label for="fecha">Fecha de nacimiento</label>
+            <input type="date" id="fecha"  name="fecha" oninput="calcularEdad()">
+
+            <p>Edad:<span id="edad"></span></p>
+            <p id="mensaje"></p>
+        </p>
+        
+    </main>
+   </body>
+</html>
