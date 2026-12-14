@@ -6,7 +6,7 @@ El ejercicio tiene dos partes:
 - parte1: conversor de grados celsius y grados farenheit
 - parte2: calculo de la edad a partir de la fecha de nacimiento
 
-![alt text](img/imagen1.png)
+![alt text](img/img1.png)
 
 
 ### Conversor de grados
@@ -40,7 +40,7 @@ En caso de poner una fecha a futuro, mostrar un nuevo párrafo en color rojo con
 
 ## Interfaz
 
-![alt text](img/imagen2.png)
-![alt text](img/imagen3.png)
+![alt text](img/img2.png)
+![alt text](img/img3.png)
 
 
