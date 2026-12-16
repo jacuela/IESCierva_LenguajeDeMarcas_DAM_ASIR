@@ -1,35 +1,40 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio01</title>
-    <link rel="stylesheet" href="css/estilos.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscripción</title>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <header>
-        <h1>Ejercicio02 - Aplicando Estilos</h1>
-    </header>
-    <main>
-        <form>
-        <p>
-            <label for="nombre">¿Cómo te llamas?</label>
-            <input type="text" id="nombre" name="nombre">
-        </p>
-<p>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="nombre">
-        </p>
+  <div class="tarjeta">
+    <div class="botones">
+      <button id="claro">Modo claro</button>
+      <button id="oscuro">Modo oscuro</button>
+      
+    </div>
+    <div class="botones">
+      <button id="alternar-modo">Pasar a &#x1F319;</button>
+    </div>
 
-        <button onclick="enviar()" id="botonEnviar">Enviar</button>
+    <h1>Inscripción</h1>
 
+    <form id="formulario" novalidate>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre">
+      <p id="errorNombre"></p>
 
+      <label for="email">Email</label>
+      <input type="email" id="email">
+      <p id="errorEmail"></p>
 
-        </form>
-        
-        <p id="mensaje"></p>
-     
-    </main>
-   </body>
+      <button type="submit">Enviar</button>
+      <button id="reset" type="reset">Borrar datos</button>
+    </form>
+
+    <p id="resultado"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>

@@ -1,12 +1,43 @@
-# Ejercicio03 - Aplicando estilos. Formulario de inscripción
+# Práctica DOM · Formulario de inscripción
 
 Lenguaje de Marcas · Tema 3 · Aplicar estilos desde JavaScript con `classList`, evento `submit` y expresiones regulares
 
 ## Enunciado
 
-Tienes una página con un formulario de inscripción que pide **nombre** y **email**, y dos botones arriba para cambiar entre **modo claro** y **modo oscuro**. El HTML ya está terminado y no se toca. Tú escribes dos clases en el CSS y todo el JavaScript.
+Tienes una página con un formulario de inscripción que pide **nombre** y **email**, y arriba tres botones para cambiar entre **modo claro** y **modo oscuro**: dos que hacen una cosa cada uno y uno que va alternando. El HTML ya está terminado y no se toca. Tú escribes dos clases en el CSS y todo el JavaScript.
 
-### Ficheros de partida
+Los botones simplemente añaden y quitan la clase `.oscuro` al body. Y el botón único, usa el `toggle` para alternar.
+
+Debajo de los inputs, en caso de error, aparece un párrago con fondo rosa y letra roja, un aviso.
+- nombre: no puede estar vacío
+- email: no puede estar vacío; tiene que ser válido (mira que hemos quitado la validación de html con `novalidate`).
+
+Si está todo bien, se muestran los datos en un párrafo con fondo y letra verde.
+
+
+## Interfaz
+
+![alt text](img/img1_cal.png)
+
+![alt text](img/img2_oscuro.png)
+
+![alt text](img/img4.png)
+
+![alt text](img/errores1.png)
+
+![alt text](img/errores2.png)
+
+![alt text](img/correcto.png)
+
+
+
+
+
+
+
+
+
+## Ficheros de partida
 
 Crea una carpeta con estos tres ficheros.
 
@@ -26,6 +57,7 @@ Crea una carpeta con estos tres ficheros.
     <div class="botones">
       <button id="claro">Modo claro</button>
       <button id="oscuro">Modo oscuro</button>
+      <button id="alternar">Pasar a &#x1F319; (alternando)</button>
     </div>
 
     <h1>Inscripción</h1>
@@ -115,13 +147,17 @@ body.oscuro h1 {
 // Paso 2: seleccionar los elementos
 
 
-// Paso 3: modo claro y modo oscuro
+// Paso 3: modo claro y modo oscuro (dos botones)
 
 
-// Pasos 4, 5 y 6: comprobar el formulario al enviarlo
+// Paso 4: un solo botón que alterna
+
+
+// Pasos 5, 6 y 7: comprobar el formulario al enviarlo
 ```
 
-### Pasos
+
+## Pasos
 
 1. **Las clases de estilo.** Al final de `estilos.css` escribe dos clases:
    - `.error`: fondo rojo claro (`#fde2e2`), texto rojo oscuro (`#b71c1c`), `padding: 6px 10px` y bordes redondeados de 5px.
@@ -129,15 +165,35 @@ body.oscuro h1 {
 
    Ningún elemento del HTML tiene estas clases: se las pondrá y quitará JavaScript.
 
-2. **Seleccionar.** En `script.js`, guarda en constantes con `getElementById` (sin `#`, solo el nombre del id) el formulario, los dos campos, los dos párrafos de error (`errorNombre` y `errorEmail`), el párrafo `resultado` y los dos botones de modo.
+2. **Seleccionar.** En `script.js`, guarda en constantes con `getElementById` (sin `#`, solo el nombre del id) el formulario, los dos campos, los dos párrafos de error (`errorNombre` y `errorEmail`), el párrafo `resultado` y los tres botones de modo. Podíamos haber obtenido los elementos según los fueramos programando, pero esta opción de cogerlos todos al principio también es válida.
 
-3. **Modo claro y modo oscuro.** Al pulsar «Modo oscuro», añade la clase `oscuro` al `body` (`classList.add`). Al pulsar «Modo claro», quítala (`classList.remove`). El CSS de modo oscuro ya está hecho.
 
-4. **Comprobar el nombre.** Escucha el evento `submit` del formulario y empieza con `evento.preventDefault()` para que la página no se recargue. Lee el nombre con `value` y `trim()`.
+3. **Modo claro y modo oscuro.** Al pulsar «Modo oscuro», añade la clase `oscuro` al `body` (`document.body.classList.add`). Al pulsar «Modo claro», quítala (`document.body.classList.remove`). El CSS de modo oscuro ya está hecho.
+
+4. **Un solo botón que alterna.** El botón `alternar` hace las dos cosas a la vez. Al hacer clic:
+   - Cambia de modo con `document.body.classList.toggle("oscuro")`: si el `body` no tiene la clase, se la pone, y si la tiene, se la quita.
+   - Después mira en qué modo estás con `document.body.classList.contains("oscuro")`, que devuelve `true` o `false`, y cambia el texto del botón con un `if`: en modo oscuro, «Pasar a ☀️ »; en modo claro, «Pasar a 🌙 ».
+
+   > **CUIDADO:** en el HTML el emoji está escrito como entidad (`&#x1F319;`), pero las entidades solo funcionan en el HTML. Si escribes `"Pasar a &#x1F319;"` con `textContent`, saldrá tal cual. Usa innetHTML y la entidad correcta.
+
+A la hora de programar un formulario, hay que evitarv que el botón de submit haga su trabajo, que es enviar los datos donde diga el action. Lo que vas a hacer es programar el formulario con el siguiente código:
+```javascript
+formulario.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  ...aqui ya coges el nombre y el email y lo validas...
+
+});  
+
+``` 
+
+
+5. **Comprobar el nombre.** Lee el nombre con `value` y `trim()`.
    - Si está vacío, escribe «Escribe tu nombre» en `#errorNombre` y añádele la clase `error`.
    - Si no, deja `#errorNombre` vacío y quítale la clase `error`.
 
-5. **Comprobar el email.** Lee el email igual que el nombre y compruébalo con esta expresión regular:
+
+6. **Comprobar el email.** Lee el email igual que el nombre y compruébalo con esta expresión regular:
 
    ```js
    const patronEmail = /^\S+@\S+\.\S+$/;
@@ -148,7 +204,7 @@ body.oscuro h1 {
    - Si no encaja con el patrón: «El email no es válido» con la clase `error`.
    - Si está bien: vacía `#errorEmail` y quítale la clase `error`.
 
-6. **Mostrar los datos.** Usa una variable `let todoBien = true;` y ponla a `false` cada vez que encuentres un error. Al final:
+7. **Mostrar los datos.** Usa una variable `let todoBien = true;` y ponla a `false` cada vez que encuentres un error. Al final:
    - Si `todoBien` es `true`, escribe en `#resultado` «Datos enviados. Nombre: ... Email: ...» con los datos escritos y añádele la clase `mensaje`.
    - Si no, deja `#resultado` vacío y quítale la clase `mensaje`.
 
@@ -200,8 +256,9 @@ const errorEmail = document.getElementById("errorEmail");
 const resultado = document.getElementById("resultado");
 const claro = document.getElementById("claro");
 const oscuro = document.getElementById("oscuro");
+const alternar = document.getElementById("alternar");
 
-// Paso 3: modo claro y modo oscuro
+// Paso 3: modo claro y modo oscuro (dos botones)
 oscuro.addEventListener("click", function () {
   document.body.classList.add("oscuro");
 });
@@ -210,7 +267,17 @@ claro.addEventListener("click", function () {
   document.body.classList.remove("oscuro");
 });
 
-// Pasos 4, 5 y 6: comprobar el formulario al enviarlo
+// Paso 4: un solo botón que alterna
+alternar.addEventListener("click", function () {
+  document.body.classList.toggle("oscuro");
+  if (document.body.classList.contains("oscuro")) {
+    alternar.textContent = "Pasar a ☀️ (alternando)";
+  } else {
+    alternar.textContent = "Pasar a 🌙 (alternando)";
+  }
+});
+
+// Pasos 5, 6 y 7: comprobar el formulario al enviarlo
 const patronEmail = /^\S+@\S+\.\S+$/;
 
 formulario.addEventListener("submit", function (evento) {
@@ -220,7 +287,7 @@ formulario.addEventListener("submit", function (evento) {
   const textoEmail = email.value.trim();
   let todoBien = true;
 
-  // Paso 4: el nombre no puede estar vacío
+  // Paso 5: el nombre no puede estar vacío
   if (textoNombre === "") {
     errorNombre.textContent = "Escribe tu nombre";
     errorNombre.classList.add("error");
@@ -230,7 +297,7 @@ formulario.addEventListener("submit", function (evento) {
     errorNombre.classList.remove("error");
   }
 
-  // Paso 5: el email tiene que tener buena forma
+  // Paso 6: el email tiene que tener buena forma
   if (textoEmail === "") {
     errorEmail.textContent = "Escribe tu email";
     errorEmail.classList.add("error");
@@ -244,7 +311,7 @@ formulario.addEventListener("submit", function (evento) {
     errorEmail.classList.remove("error");
   }
 
-  // Paso 6: si todo está bien, mostramos los datos
+  // Paso 7: si todo está bien, mostramos los datos
   if (todoBien) {
     resultado.textContent = `Datos enviados. Nombre: ${textoNombre}. Email: ${textoEmail}`;
     resultado.classList.add("mensaje");
@@ -254,6 +321,8 @@ formulario.addEventListener("submit", function (evento) {
   }
 });
 ```
+
+> **FÍJATE:** `toggle` ahorra el `if` para cambiar de modo, pero para el texto del botón sí hace falta: `contains` nos dice en qué modo hemos quedado. Si mezclas los botones (por ejemplo, pulsas «Modo oscuro» y luego el que alterna), el texto del botón que alterna puede quedarse desfasado. En una página real dejarías solo uno de los dos sistemas.
 
 ### Reto
 
