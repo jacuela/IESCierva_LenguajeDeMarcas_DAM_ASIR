@@ -17,23 +17,13 @@ Si está todo bien, se muestran los datos en un párrafo con fondo y letra verde
 
 ## Interfaz
 
-![alt text](img/img1_cal.png)
-
-![alt text](img/img2_oscuro.png)
-
-![alt text](img/img4.png)
-
-![alt text](img/errores1.png)
-
-![alt text](img/errores2.png)
-
-![alt text](img/correcto.png)
-
-
-
-
-
-
+<img src="img/img1_cal.png" width="400">
+<img src="img/img1_cal.png" width="400">
+<img src="img/img2_oscuro.png" width="400">
+<img src="img/img4.png" width="400">
+<img src="img/errores1.png" width="400">
+<img src="img/errores2.png" width="400">
+<img src="img/correcto.png" width="400">
 
 
 
