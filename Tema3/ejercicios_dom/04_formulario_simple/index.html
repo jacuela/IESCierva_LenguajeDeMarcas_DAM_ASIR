@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscripción</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="tarjeta">
+    <div class="botones">
+      <button id="claro">Modo claro</button>
+      <button id="oscuro">Modo oscuro</button>
+      
+    </div>
+    <div class="botones">
+      <button id="alternar-modo">Pasar a &#x1F319;</button>
+    </div>
+
+    <h1>Inscripción</h1>
+
+    <form id="formulario" novalidate>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre">
+      <p id="errorNombre"></p>
+
+      <label for="email">Email</label>
+      <input type="email" id="email">
+      <p id="errorEmail"></p>
+
+      <button type="submit">Enviar</button>
+      <button id="reset" type="reset">Borrar datos</button>
+    </form>
+
+    <p id="resultado"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

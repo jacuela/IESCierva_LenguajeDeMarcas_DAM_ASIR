@@ -1,40 +1,38 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inscripción</title>
-  <link rel="stylesheet" href="css/estilos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio04</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="tarjeta">
-    <div class="botones">
-      <button id="claro">Modo claro</button>
-      <button id="oscuro">Modo oscuro</button>
-      
-    </div>
-    <div class="botones">
-      <button id="alternar-modo">Pasar a &#x1F319;</button>
-    </div>
+    <header>
+         <h1>Ejercicio03 - Aplicando estilos</h1>
+    </header>
+    <main >
+       
+        <div id="tarjeta1" class="tarjeta">
+            <p id="parrafo">Haz click en este párrafo para resaltarlo. Otro click para quitar resaltados</p>
+        </div>
 
-    <h1>Inscripción</h1>
+        <h3>Instrucciones</h3>
+        <ul>
+            
+            <li>Haz click en la tarjeta para pasar a modo oscuro y viceversa. Usa <b>classList.toggle</b></li>
+            <li>Haz click en el párrafo para resaltarlo con tonalidades verdes (fondo y color de letra).
+            <ul>
+                <li>Usa una clase para ello</li>
+                <li>Si vuelves a hacer click, se quita el resaltado, Usa <b>classList.contains</b>para saber en que estado estás, resaltado o no resaltado</li>
+                <li>Para evitar que la tarjeta capture el click al hacerlo en el párrafo, usa <b>function(event){event.stopPropagation(); ...}</b></li>
 
-    <form id="formulario" novalidate>
-      <label for="nombre">Nombre</label>
-      <input type="text" id="nombre">
-      <p id="errorNombre"></p>
+            </ul>
+            </li>
 
-      <label for="email">Email</label>
-      <input type="email" id="email">
-      <p id="errorEmail"></p>
-
-      <button type="submit">Enviar</button>
-      <button id="reset" type="reset">Borrar datos</button>
-    </form>
-
-    <p id="resultado"></p>
-  </div>
-
-  <script src="script.js"></script>
+            <li>Haz click en el header para cabiar su color de forma aleatoria</li>
+    
+    </main>
+    
 </body>
 </html>
